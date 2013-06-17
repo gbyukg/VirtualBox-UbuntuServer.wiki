@@ -5,12 +5,12 @@ apt-get install binutils binutils-multiarch libc6-i386 libstdc++6 lib32stdc++6
 今天安装了db2，忙了好一阵子，上网找资料等，终于装好了，下面就把我的步骤跟大家分享一下。
 
  第一步:检查程序包及其版本
- compat-libstdc++-7.3-2.96.118.i386.rpm
+ compat-libstdc++-7.3-2.96.118.i386.rpm
      在linux的安装盘上,找到后使用rpm -i compat-libstdc++-7.3-2.96.118.i386.rpm 安装即可
 第二步:配置 Linux 内核参数
         /etc/sysctl.conf文件，添加内核参数
- kernel.msgmni =1024
- kernel.sem = 250 256000  32 1024
+$ kernel.msgmni =1024
+$ kernel.sem = 250 256000  32 1024
         使更改激活：sysctl –p
 第三步:安装
        sh db2_install
@@ -60,3 +60,33 @@ sudo apt-get install libxml2-dev libjpeg-dev libcurl4-gnutls-dev libpng-dev libx
 install zlib : http://www.zlib.net/
 编译php
 ./configure --prefix=/document/soft/php --with-apxs2=/document/soft/apache/bin/apxs --with-mysql=/usr/include/mysql --with-config-file-path=/document/soft/php --with-mysql=mysqlnd --with-mysqli=mysqlnd --with-pdo-mysql=mysqlnd --with-zlib --with-IBM_DB2=/home/db2inst1/sqllib/include --enable-sockets --enable-ftp
+
+language
+language config file : /etc/default/local
+
+Configuring Locales
+
+The Easy Way
+
+Install debconf (i.e. run apt-get update then apt-get install debconf, as root)
+Run dpkg-reconfigure locales as root
+The Hard Way
+
+Edit /etc/locale.gen as root. If /etc/locale.gen does not exist, create it. An example /etc/locale.gen is below.
+Run /usr/sbin/locale-gen as root
+A sample /etc/locale.gen
+
+# This file lists locales that you wish to have built. You can find a list
+# of valid supported locales at /usr/share/i18n/SUPPORTED. Other
+# combinations are possible, but may not be well tested. If you change
+# this file, you need to rerun locale-gen.
+#
+# XXX GENERATED XXX
+#
+# NOTE!!! If you change this file by hand, and want to continue
+# maintaining manually, remove the above line. Otherwise, use the command
+# "dpkg-reconfigure locales" to manipulate this file. You can manually
+# change this file without affecting the use of debconf, however, since it
+# does read in your changes.
+
+en_US.UTF-8 UTF-8``
