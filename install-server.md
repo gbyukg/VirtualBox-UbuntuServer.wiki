@@ -2,26 +2,9 @@
 apt-get install binutils binutils-multiarch libc6-i386 libstdc++6 lib32stdc++6
 
 ### 安装db2
-今天安装了db2，忙了好一阵子，上网找资料等，终于装好了，下面就把我的步骤跟大家分享一下。
 
-
- 第一步:检查程序包及其版本
-
- compat-libstdc++-7.3-2.96.118.i386.rpm
-
-在linux的安装盘上,找到后使用rpm -i compat-libstdc++-7.3-2.96.118.i386.rpm 安装即可
-第二步:配置 Linux 内核参数
-
-    /etc/sysctl.conf文件，添加内核参数
-       kernel.msgmni =1024
-       kernel.sem = 250 256000  32 1024
-
-使更改激活：sysctl –p
-
-第三步:安装
-
-       sh db2_install
-       #按照提示做
+    sh db2_install
+    #按照提示做
 
 第四步：创建用户
 
