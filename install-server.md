@@ -12,7 +12,7 @@ apt-get install binutils binutils-multiarch libc6-i386 libstdc++6 lib32stdc++6
 在linux的安装盘上,找到后使用rpm -i compat-libstdc++-7.3-2.96.118.i386.rpm 安装即可
 第二步:配置 Linux 内核参数
 
-       /etc/sysctl.conf文件，添加内核参数
+    /etc/sysctl.conf文件，添加内核参数
        kernel.msgmni =1024
        kernel.sem = 250 256000  32 1024
 
