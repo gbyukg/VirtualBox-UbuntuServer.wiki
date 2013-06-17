@@ -25,10 +25,12 @@ $ kernel.sem = 250 256000  32 1024
        按照提示做
 
 第四步：创建用户
+
        /usr/sbin/groupadd db2iadm1
        /usr/sbin/groupadd db2fadm1
        /usr/sbin/useradd –m -g db2iadm1 –d /home/db2inst1 db2inst1
        /usr/sbin/useradd –m -g db2fadm1 –d /home/db2fenc1 db2fenc1
+
 第五步：创建实例
 
 $ /opt/IBM/db2/V8.1/instance/db2icrt –a server –u db2fenc1 db2inst1
