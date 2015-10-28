@@ -45,6 +45,7 @@ apt-get install binutils binutils-multiarch libc6-i386 libstdc++6 lib32stdc++6
     #Update dbm cfg
     db2 update dbm cfg using SVCENAME db2inst1
     db2 update dbm cfg using INDEXREC ACCESS
+    db2set DB2_COMPATIBILITY_VECTOR=4008
 
 第十步：运行DB2
 
